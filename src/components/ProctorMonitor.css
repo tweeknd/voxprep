@@ -1,0 +1,308 @@
+/* ===== Proctor Monitor Panel ===== */
+
+.proctor-panel {
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  flex-shrink: 0;
+  transition: all 0.3s ease;
+}
+
+.proctor-panel.monitoring {
+  border-color: rgba(16, 185, 129, 0.3);
+}
+
+.proctor-panel.warning {
+  border-color: rgba(245, 158, 11, 0.4);
+  background: rgba(245, 158, 11, 0.03);
+}
+
+.proctor-panel.alert {
+  border-color: rgba(244, 63, 94, 0.5);
+  background: rgba(244, 63, 94, 0.04);
+  animation: proctor-pulse 2s infinite;
+}
+
+@keyframes proctor-pulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(244, 63, 94, 0); }
+  50% { box-shadow: 0 0 16px 2px rgba(244, 63, 94, 0.15); }
+}
+
+/* Header */
+.proctor-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 14px;
+  cursor: pointer;
+  user-select: none;
+  transition: background 0.2s;
+}
+
+.proctor-header:hover {
+  background: rgba(255, 255, 255, 0.02);
+}
+
+.proctor-status-left {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.proctor-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--text-muted);
+  flex-shrink: 0;
+}
+
+.proctor-dot.monitoring {
+  background: #10b981;
+  box-shadow: 0 0 6px rgba(16, 185, 129, 0.5);
+  animation: pulse-soft 2s infinite;
+}
+
+.proctor-dot.warning {
+  background: #f59e0b;
+  box-shadow: 0 0 6px rgba(245, 158, 11, 0.5);
+  animation: pulse-soft 1.5s infinite;
+}
+
+.proctor-dot.alert {
+  background: #f43f5e;
+  box-shadow: 0 0 8px rgba(244, 63, 94, 0.6);
+  animation: pulse-soft 0.8s infinite;
+}
+
+.proctor-label {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  letter-spacing: 0.02em;
+}
+
+.proctor-status-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.proctor-face-count {
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: var(--text-secondary);
+  padding: 2px 8px;
+  background: var(--bg-tertiary);
+  border-radius: var(--radius-full);
+  border: 1px solid var(--border-subtle);
+}
+
+.proctor-violation-badge {
+  font-size: 0.65rem;
+  font-weight: 800;
+  color: #f43f5e;
+  padding: 2px 8px;
+  background: rgba(244, 63, 94, 0.12);
+  border: 1px solid rgba(244, 63, 94, 0.25);
+  border-radius: var(--radius-full);
+  letter-spacing: 0.03em;
+}
+
+.proctor-toggle {
+  background: none;
+  border: none;
+  color: var(--text-muted);
+  font-size: 0.65rem;
+  cursor: pointer;
+  padding: 2px;
+  line-height: 1;
+}
+
+/* Feature indicators */
+.proctor-indicators {
+  display: flex;
+  gap: 4px;
+  padding: 0 10px 10px;
+}
+
+.proctor-ind {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 8px;
+  border-radius: var(--radius-sm);
+  background: var(--bg-tertiary);
+  border: 1px solid var(--border-subtle);
+  font-size: 0.65rem;
+  font-weight: 600;
+}
+
+.proctor-ind.ok {
+  border-color: rgba(16, 185, 129, 0.2);
+  color: #10b981;
+}
+
+.proctor-ind.warn {
+  border-color: rgba(245, 158, 11, 0.2);
+  color: #f59e0b;
+}
+
+.proctor-ind.alert {
+  border-color: rgba(244, 63, 94, 0.2);
+  color: #f43f5e;
+}
+
+.ind-icon {
+  font-size: 0.75rem;
+  flex-shrink: 0;
+}
+
+.ind-label {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Violation log */
+.proctor-log {
+  border-top: 1px solid var(--border-subtle);
+  animation: slideDown 0.2s ease;
+}
+
+.proctor-log-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 14px;
+  background: rgba(0, 0, 0, 0.15);
+}
+
+.proctor-log-header h4 {
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.proctor-counts {
+  display: flex;
+  gap: 4px;
+}
+
+.proctor-count-chip {
+  font-size: 0.6rem;
+  font-weight: 700;
+  padding: 1px 6px;
+  border-radius: var(--radius-full);
+  background: rgba(244, 63, 94, 0.1);
+  color: var(--accent-rose);
+}
+
+.proctor-log-body {
+  max-height: 140px;
+  overflow-y: auto;
+  padding: 6px 10px;
+}
+
+.proctor-log-empty {
+  font-size: 0.7rem;
+  color: var(--text-muted);
+  text-align: center;
+  padding: 10px;
+}
+
+.proctor-log-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 8px;
+  border-radius: var(--radius-sm);
+  margin-bottom: 3px;
+  font-size: 0.7rem;
+  animation: fadeIn 0.2s ease;
+}
+
+.proctor-log-item.no_face,
+.proctor-log-item.multiple_faces {
+  background: rgba(244, 63, 94, 0.06);
+  border-left: 2px solid #f43f5e;
+}
+
+.proctor-log-item.tab_switch {
+  background: rgba(244, 63, 94, 0.06);
+  border-left: 2px solid #f43f5e;
+}
+
+.proctor-log-item.window_blur {
+  background: rgba(245, 158, 11, 0.06);
+  border-left: 2px solid #f59e0b;
+}
+
+.log-time {
+  font-size: 0.6rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
+  flex-shrink: 0;
+  width: 65px;
+}
+
+.log-label {
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+/* Proctor overlay on webcam */
+.proctor-overlay-badge {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.6rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  padding: 3px 10px;
+  border-radius: var(--radius-full);
+  backdrop-filter: blur(8px);
+}
+
+.proctor-overlay-badge.ok {
+  background: rgba(16, 185, 129, 0.25);
+  color: #10b981;
+  border: 1px solid rgba(16, 185, 129, 0.3);
+}
+
+.proctor-overlay-badge.alert {
+  background: rgba(244, 63, 94, 0.3);
+  color: #f43f5e;
+  border: 1px solid rgba(244, 63, 94, 0.4);
+  animation: pulse-soft 1s infinite;
+}
+
+.proctor-overlay-badge.warn {
+  background: rgba(245, 158, 11, 0.25);
+  color: #f59e0b;
+  border: 1px solid rgba(245, 158, 11, 0.3);
+}
+
+/* Face detection box overlay on video */
+.face-box-overlay {
+  position: absolute;
+  border: 2px solid #10b981;
+  border-radius: 4px;
+  pointer-events: none;
+  z-index: 2;
+  transition: all 0.3s ease;
+}
+
+.face-box-overlay.multiple {
+  border-color: #f43f5e;
+}

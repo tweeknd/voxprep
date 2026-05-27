@@ -1,36 +1,97 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# VoxPrep — AI-Powered Interview Practice
+
+Practice for real-world interviews with a lifelike AI voice agent. Generate custom questions, converse in real-time, and get comprehensive analytical feedback.
+
+## Tech Stack
+
+- **Framework:** Next.js 16 (App Router)
+- **AI:** Google Gemini 2.0 Flash
+- **Voice:** Web Speech API (SpeechRecognition + SpeechSynthesis)
+- **Proctoring:** FaceDetector API
+- **Auth:** Client-side localStorage (no backend DB required)
 
 ## Getting Started
 
-First, run the development server:
+### 1. Install dependencies
+
+```bash
+npm install
+```
+
+### 2. Configure environment
+
+```bash
+cp .env.example .env.local
+```
+
+Edit `.env.local` and add your [Google Gemini API key](https://ai.google.dev/):
+
+```
+GEMINI_API_KEY=your_key_here
+```
+
+### 3. Run development server
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000) in your browser.
 
-You can start editing the page by modifying `app/page.js`. The page auto-updates as you edit the file.
+## Deploy to Vercel
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+### One-Click Deploy
 
-## Learn More
+[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https://github.com/YOUR_USERNAME/voxprep&env=GEMINI_API_KEY&envDescription=Google%20Gemini%20API%20key%20for%20AI%20features&envLink=https://ai.google.dev/)
 
-To learn more about Next.js, take a look at the following resources:
+### Manual Deployment
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+1. **Push to GitHub** — Make sure your code is in a GitHub repository.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+2. **Import on Vercel** — Go to [vercel.com/new](https://vercel.com/new) and import your repository.
 
-## Deploy on Vercel
+3. **Set Environment Variables** — In your Vercel project settings, add:
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+   | Variable | Value | Required |
+   |---|---|---|
+   | `GEMINI_API_KEY` | Your Google Gemini API key | Yes |
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+4. **Deploy** — Vercel will auto-detect Next.js and build your project.
+
+### Important Notes
+
+- **API Timeouts:** The API routes are configured with extended timeouts (`maxDuration`) for Gemini API calls. The free Vercel Hobby plan supports up to 60s function execution.
+- **Environment Variables:** `GEMINI_API_KEY` is server-side only (no `NEXT_PUBLIC_` prefix) — it's never exposed to the browser.
+- **No Database Required:** Auth and history use `localStorage`, so there are no database setup steps.
+- **Browser Requirements:** Voice features require Chrome or Edge (Web Speech API). Camera proctoring requires HTTPS (which Vercel provides automatically).
+
+## Project Structure
+
+```
+src/
+├── app/
+│   ├── api/
+│   │   ├── generate-questions/   # AI question generation endpoint
+│   │   └── evaluate-transcript/  # AI interview evaluation endpoint
+│   ├── feedback/                 # Feedback & scoring page
+│   ├── history/                  # Interview history dashboard
+│   ├── interview/                # Interview setup wizard
+│   ├── login/                    # Login page
+│   ├── session/                  # Live interview session
+│   ├── signup/                   # Signup page
+│   ├── globals.css               # Global styles & design tokens
+│   ├── layout.js                 # Root layout
+│   └── page.js                   # Landing page
+└── components/
+    ├── AuthProvider.js            # Client-side auth context
+    ├── CategoryBar.js             # Score category bar chart
+    ├── CircularProgress.js        # Circular score display
+    ├── Navbar.js                  # Navigation bar
+    ├── ProctorMonitor.js          # Webcam proctoring monitor
+    ├── ProtectedRoute.js          # Auth route guard
+    └── WaveformVisualizer.js      # Audio waveform animation
+```
+
+## License
+
+Private project.
